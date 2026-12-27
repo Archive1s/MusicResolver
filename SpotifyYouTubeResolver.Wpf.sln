@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpotifyYouTubeResolver.Wpf", "SpotifyYouTubeResolver.Wpf.csproj", "{325344D4-5D7C-49F1-82D6-542D2C0A7531}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SpotifyYouTubeResolver.Wpf.Tests", "..\SpotifyYouTubeResolver.Wpf.Tests\SpotifyYouTubeResolver.Wpf.Tests.csproj", "{E03A2766-6375-4132-A861-28F32A65CBC5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{325344D4-5D7C-49F1-82D6-542D2C0A7531}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{325344D4-5D7C-49F1-82D6-542D2C0A7531}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{325344D4-5D7C-49F1-82D6-542D2C0A7531}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{325344D4-5D7C-49F1-82D6-542D2C0A7531}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E03A2766-6375-4132-A861-28F32A65CBC5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E03A2766-6375-4132-A861-28F32A65CBC5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E03A2766-6375-4132-A861-28F32A65CBC5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E03A2766-6375-4132-A861-28F32A65CBC5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

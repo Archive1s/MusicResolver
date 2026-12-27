@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>MusicResolver</AssemblyName>
+    <RootNamespace>MusicResolver</RootNamespace>
+    <Product>Music Resolver</Product>
+    <Version>3.0.0</Version>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <ToolsArchive>$(MSBuildProjectDirectory)\obj\tools.zip</ToolsArchive>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="TagLibSharp" Version="2.3.0" />
+    <Resource Include="Assets\app.ico" />
+    <ToolFile Include="tools\yt-dlp.exe;tools\ffmpeg.exe;tools\deno.exe" />
+  </ItemGroup>
+
+  <!-- Packs yt-dlp, FFmpeg and Deno into the app. Only re-runs when a tool changes. -->
+  <Target Name="PackTools" BeforeTargets="AssignTargetPaths;PrepareResources" Inputs="@(ToolFile)" Outputs="$(ToolsArchive)">
+    <Error Condition="!Exists('%(ToolFile.FullPath)')" Text="%(ToolFile.Identity) is missing. Run build_windows.bat, which collects the tools first." />
+    <MakeDir Directories="$(MSBuildProjectDirectory)\obj" />
+    <ZipDirectory SourceDirectory="$(MSBuildProjectDirectory)\tools" DestinationFile="$(ToolsArchive)" Overwrite="true" />
+  </Target>
+  <ItemGroup>
+    <EmbeddedResource Include="$(ToolsArchive)" LogicalName="tools.zip" />
+  </ItemGroup>
+</Project>
